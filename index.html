@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>미로 탐색 시각화 Sandbox (Python Backend 연동)</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <div id="simulator-view" class="view-section active">
+      <div class="simulator-box">
+        
+        <div id="grid"></div>
+
+        <div class="controls">
+          <button class="btn-bfs" onclick="runAlgorithm('BFS')">
+            BFS 탐색 <span>▶</span>
+          </button>
+          <button class="btn-dfs" onclick="runAlgorithm('DFS')">
+            DFS 탐색 <span>▶</span>
+          </button>
+        
+          <button class="btn-undo" onclick="undoState()">
+            되돌리기 <span>↩️</span>
+          </button>
+          <button class="btn-maze" onclick="generateNewMaze()">
+            랜덤 미로 <span>🎲</span>
+          </button>
+          <button class="btn-clear" onclick="clearToBlank()">
+            전체 백지화 <span>🗑️</span>
+          </button>
+        
+          <div style="display: flex; flex-direction: column; gap: 4px; margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="speed-slider" style="font-size: 13px; font-weight: 600; color: #94a3b8;">시각화 간격</label>
+              <span id="speed-val" style="font-size: 13px; font-weight: bold; color: #facc15;">40ms</span>
+            </div>
+            <input type="range" id="speed-slider" min="5" max="500" value="40" step="5" oninput="updateSpeedLabel(this.value)" style="cursor: pointer; width: 100%; margin-top: 4px;">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </body>
+</html>
